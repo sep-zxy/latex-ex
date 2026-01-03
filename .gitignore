@@ -1,0 +1,52 @@
+# ===================================================================
+# Comprehensive .gitignore for a LaTeX Project with GitHub Actions
+# ===================================================================
+
+
+# 1. 忽略本地编译生成的最终 PDF
+# 防止将本地测试编译的 PDF 文件意外提交。
+# 斜杠开头表示只忽略根目录下的 PDF，不影响 images/ 文件夹中的 PDF 图片。
+/*.pdf
+
+# 2. 忽略 LaTeX 编译过程中产生的所有辅助和临时文件
+# 这些文件都是在每次编译时自动生成的。
+*.aux
+*.acn
+*.acr
+*.alg
+*.glg
+*.glo
+*.gls
+*.ist
+*.fls
+*.fdb_latexmk
+*.log
+*.lof
+*.lot
+*.out
+*.toc
+*.synctex
+*.synctex.gz
+*.nav
+*.snm
+*.vrb
+
+# 3. 忽略参考文献 (BibTeX/Biber) 的生成文件
+# .bib 源文件需要被追踪，但这些中间文件不需要。
+*.bbl
+*.bcf
+*.blg
+-blx.bib
+*.run.xml
+
+# 4. 忽略特定宏包产生的临时文件或文件夹
+# 例如 minted 宏包会生成 _minted 文件夹。
+/_minted*
+
+# 5. 忽略操作系统和编辑器产生的配置文件/缓存文件
+# macOS
+.DS_Store
+# Windows
+Thumbs.db
+# VS Code (根据团队习惯，.vscode/settings.json 有时也可纳入版本控制)
+.vscode/

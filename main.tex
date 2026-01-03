@@ -1,0 +1,142 @@
+% ===================================================================
+%                           1. 序言 (Preamble)
+%                    (所有 \usepackage 命令必须在此区域)
+% ===================================================================
+\documentclass[12pt, a4paper]{article}
+
+% --- 核心宏包 ---
+\usepackage[UTF8]{ctex}       % 中文支持
+\usepackage{geometry}       % 页面布局
+\usepackage{graphicx}       % 插入图片
+\usepackage{amsmath}        % 高级数学公式
+\usepackage{amssymb}        % 提供更多数学符号
+\usepackage{booktabs}       % 专业三线表
+\usepackage{setspace}       % 行距设置
+\usepackage{xurl}           % URL换行
+\usepackage{xcolor}         % 颜色支持
+\usepackage{float}          % 提供 [H] 选项，强制浮动体位置
+\usepackage{caption}        % 提供了对图表标题的更多控制功能
+
+% --- 参考文献设置 (BibLaTeX) ---
+\usepackage[backend=biber, style=numeric, sorting=none]{biblatex}
+
+% --- 超链接宏包 (通常建议最后加载) ---
+\usepackage{hyperref}
+
+% --- 页面与格式设置 ---
+\geometry{left=2.5cm, right=2.5cm, top=3cm, bottom=3cm} % 设置页边距
+\onehalfspacing % 设置1.5倍行距
+\captionsetup{justification=raggedright, singlelinecheck=false} % 标题左对齐
+
+% --- 关联参考文献数据库文件 ---
+% 请确保你有一个名为 references.bib 的文件，并且其中包含 lamport1994latex 和 knuth1984texbook 条目
+\addbibresource{references.bib}
+
+% --- 超链接格式美化 ---
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=red,
+    urlcolor=cyan,
+}
+
+% --- 文档信息 ---
+\title{\LaTeX{} 中文示例文档}
+\author{zxy}
+\date{\today}
+
+% ===================================================================
+%                        2. 正文区 (Document Body)
+%                      (序言到此结束, 正文从下面开始)
+% ===================================================================
+\begin{document}
+
+% --- 封面与目录 ---
+\maketitle
+\tableofcontents
+\listoffigures % 生成图片目录
+\listoftables  % 生成表格目录
+\newpage
+
+\begin{abstract}
+本文档旨在提供一个全面的 \LaTeX{} 中文示例，内容涵盖了章节结构、数学公式、列表、图表的插入与引用，以及参考文献的处理。希望这个示例能帮助初学者快速上手中文 \LaTeX{} 文档的编写。
+\end{abstract}
+
+% --- 章节内容 ---
+\section{简介}
+\LaTeX{} 是一个强大的排版系统，特别适合于生成高质量的科技和数学文档。对于中文用户，\texttt{CTeX} 宏集提供了非常出色的中文支持方案，简化了字体配置和版式设定。
+本节将介绍一些基础的排版元素，例如如何引用章节（见第 \ref{sec:maths} 节）和插入脚注\footnote{这是一个脚注的例子。}。
+
+\subsection{项目列表}
+下面是两种常用的列表环境：
+\begin{itemize}
+  \item 无序列表项 A：用于列举不分先后顺序的内容。
+  \item 无序列表项 B：可以嵌套使用。
+    \begin{itemize}
+        \item 嵌套项 1
+        \item 嵌套项 2
+    \end{itemize}
+\end{itemize}
+
+\begin{enumerate}
+  \item 有序列表项 1：用于有顺序的步骤或列表。
+  \item 有序列表项 2：会自动进行编号。
+\end{enumerate}
+
+\section{数学公式排版} \label{sec:maths}
+\LaTeX{} 的数学公式排版功能是其核心优势之一。公式可以分为行内公式和行间公式。
+
+\subsection{行内公式}
+行内公式使用美元符号 \texttt{\$}...\texttt{\$} 进行包裹，例如质能方程 $E=mc^2$。它会和文本排在一起，不会单独成行。
+
+\subsection{行间公式}
+行间公式会单独居中成行。使用 `\[ ... \]` 或 `equation` 环境。
+著名的欧拉公式：
+\[
+e^{i\pi} + 1 = 0
+\]
+
+如果需要给公式编号以便引用（如公式 \ref{eq:maxwell}），则使用 `equation` 环境：
+\begin{equation} \label{eq:maxwell}
+\nabla \times \mathbf{E} = -\frac{\partial \mathbf{B}}{\partial t}
+\end{equation}
+
+\section{图表的使用}
+
+\subsection{插入图片}
+插入图片需要使用 `graphicx` 宏包。下图 \ref{fig:placeholder} 是一个示例。
+\begin{figure}[H] % [H] 选项强制图片出现在代码所在位置
+    \centering
+    % 使用 LaTeX 提供的占位图
+    \includegraphics[width=0.6\textwidth]{example-image-a}
+    \caption{这是一个图片占位符示例}
+    \label{fig:placeholder}
+\end{figure}
+
+\subsection{创建表格}
+使用 `tabular` 环境创建表格。`booktabs` 宏包可以创建更美观的三线表。
+表 \ref{tab:scores} 展示了一些示例数据。
+
+\begin{table}[H] % [H] 选项强制表格出现在代码所在位置
+    \centering
+    \caption{学生成绩表示例}
+    \label{tab:scores}
+    \begin{tabular}{l c c r}
+        \toprule
+        姓名 & 语文 & 数学 & 备注 \\
+        \midrule
+        张三 & 92 & 95 & 优秀 \\
+        李四 & 88 & 98 & 进步明显 \\
+        王五 & 75 & 82 & 仍需努力 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{参考文献}
+在科研写作中，参考文献的管理至关重要。\LaTeX{} 通过 BibLaTeX 来实现参考文献的自动管理和格式化。我们可以很方便地在正文中引用文献，例如高德纳的经典著作 \cite{knuth1984texbook}，以及兰伯特的开创性工作 \cite{lamport1994latex}。
+
+% --- 参考文献列表 ---
+\newpage
+\printbibliography
+
+\end{document}
